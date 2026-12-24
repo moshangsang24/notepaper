@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>格子铺：电子笔记背景生成器</title>
+<meta name="description" content="选纸张、格子和颜色，生成 PDF 笔记背景。方格、点阵、横线、康奈尔、五线谱等 16 种，可导入 GoodNotes、Notability 等笔记软件。">
+<meta property="og:title" content="格子铺：电子笔记背景生成器"><meta property="og:description" content="方格、点阵、康奈尔……选好就能下载 PDF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f5a4c'/%3E%3Cpath d='M8 4v24M16 4v24M24 4v24M4 8h24M4 16h24M4 24h24' stroke='%23f2d16b' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+/*CSS*/
+</style></head><body>
+<aside id="panel">
+ <header><h1>格子铺</h1><p>选好纸和格子，下载成 PDF，导进你的笔记软件。</p></header>
+ <section><h2>背景</h2><div id="types" role="radiogroup" aria-label="背景类型"></div></section>
+ <section id="opts"></section>
+ <section><h2>纸张</h2><div class="field"><label for="size">尺寸</label><select id="size"></select></div>
+  <div class="field" id="custom"><label for="w">宽 × 高（毫米）</label><div class="pair"><input id="w" type="number" min="40" max="1000" inputmode="decimal"><span>×</span><input id="h" type="number" min="40" max="1000" inputmode="decimal" aria-label="高（毫米）"></div></div>
+  <div class="field"><span class="lab">方向</span><div class="seg" data-k="land"><button data-v="0">竖版</button><button data-v="1">横版</button></div></div>
+  <div id="paperopts"></div></section>
+ <section><h2>颜色</h2><div class="field"><span class="lab">纸</span><div class="sw" id="papers"></div></div><div class="field"><span class="lab">线</span><div class="sw" id="inks"></div></div><div id="coloropts"></div></section>
+ <section><h2>页数</h2><div id="pageopts"></div></section>
+ <section id="booksec"><h2>拼成一本</h2><p class="help" id="bookhelp">把几种背景放进同一个 PDF，比如 20 页康奈尔加 50 页方格，自带书签。</p><ol id="book"></ol><button class="btn" id="add">把当前背景加进本子</button></section>
+</aside>
+<main><div id="tools"><span id="info" role="status"></span><div class="seg" id="zoom"><button data-z="fit">整页</button><button data-z="real">实际大小</button></div></div>
+ <div id="mat"><div id="stage"><canvas id="rx" aria-hidden="true"></canvas><canvas id="ry" aria-hidden="true"></canvas><div id="sheet" role="img"></div></div></div>
+ <div id="bar"><button id="pdf" class="main">下载 PDF</button><button id="one" class="btn" hidden>只下载当前背景</button><button id="share" class="btn" hidden>发送到笔记软件</button><button id="png" class="btn">下载图片</button><button id="link" class="btn">复制链接</button></div></main>
+<div id="toast" role="status" hidden></div>
+<script>
+/*JS*/
+</script></body></html>
